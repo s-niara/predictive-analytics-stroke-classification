@@ -28,8 +28,16 @@ predictive-analytics-stroke-classification/
 ├── report/
 │   └── Stroke_Prediction_Report_v2.pdf                        # Written report (~2,500 words)
 │
+├── images/                                                     # Pre-exported chart outputs
+│   ├── 01_class_imbalance.png
+│   ├── 02_stroke_rate_by_age.png
+│   ├── 03_model_comparison.png
+│   ├── 04_confusion_matrices.png
+│   ├── 05_roc_curves.png
+│   └── 06_feature_importance.png
+│
 ├── data/
-│   └── README.md                                              # Dataset instructions (see below)
+│   └── README.md                                              # Dataset instructions
 │
 ├── requirements.txt
 ├── .gitignore
@@ -65,7 +73,16 @@ The project follows the **7-step Predictive Analytics Lifecycle**:
 - Removed 1 record with gender = "Other" (insufficient representation)
 
 ### 2. Exploratory Data Analysis
-- **Age** is the dominant predictor: stroke rate rises from 0.2% (under 30) to 20.7% (ages 75–82) in a non-linear, exponential pattern
+
+The target variable is severely imbalanced — a model predicting "no stroke" for every patient scores 95% accuracy while detecting zero actual cases.
+
+![Class Imbalance](https://raw.githubusercontent.com/s-niara/predictive-analytics-stroke-classification/main/images/01_class_imbalance.png)
+
+Age emerged as the dominant predictor, with stroke rate rising non-linearly from 0.2% below age 30 to 20.7% at ages 75–82.
+
+![Stroke Rate by Age](https://raw.githubusercontent.com/s-niara/predictive-analytics-stroke-classification/main/images/02_stroke_rate_by_age.png)
+
+Other key findings:
 - **Heart disease** carries 4.1× baseline stroke risk (17.0% vs 4.2%)
 - **Hypertension** carries 3.3× baseline risk (13.3% vs 4.0%)
 - **Elevated glucose** (>200) triples stroke risk (12.9%)
@@ -108,7 +125,17 @@ Five classifiers with `GridSearchCV` hyperparameter tuning (5-fold `StratifiedKF
 | **Decision Tree** | 0.811 | 0.166 | 0.520 | 0.251 |
 | **Random Forest** | 0.887 | 0.244 | **0.800** | 0.374 |
 
-> **Primary metric: Recall** (minimising false negatives is critical — a missed stroke has life-threatening consequences)
+> **Primary metric: Recall** — minimising false negatives is critical, as a missed stroke has life-threatening consequences.
+
+![Model Comparison](https://raw.githubusercontent.com/s-niara/predictive-analytics-stroke-classification/main/images/03_model_comparison.png)
+
+### Confusion Matrices
+
+![Confusion Matrices](https://raw.githubusercontent.com/s-niara/predictive-analytics-stroke-classification/main/images/04_confusion_matrices.png)
+
+### ROC Curves
+
+![ROC Curves](https://raw.githubusercontent.com/s-niara/predictive-analytics-stroke-classification/main/images/05_roc_curves.png)
 
 ### ✅ Recommended Model: Logistic Regression
 - **Recall: 80%** — detects 40 of 50 stroke patients in held-out test set
@@ -116,7 +143,10 @@ Five classifiers with `GridSearchCV` hyperparameter tuning (5-fold `StratifiedKF
 - Interpretable, clinically explainable coefficients
 - Computationally efficient for deployment in screening tools
 
-### Key Feature Importances (Random Forest)
+### Feature Importances (Random Forest)
+
+![Feature Importance](https://raw.githubusercontent.com/s-niara/predictive-analytics-stroke-classification/main/images/06_feature_importance.png)
+
 1. `age` — **50.7%** of total decision-making power
 2. `avg_glucose_level` — 14.2%
 3. `bmi` — 13.1%
@@ -188,4 +218,4 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 ## 🙋 Author
 
 **Seyed H Seyedi Niaragh**  
-[LinkedIn](https://linkedin.com/in/s-niara) · [GitHub](https://github.com/s-niara)
+[LinkedIn](https://www.linkedin.com/in/seyedniaragh/) · [GitHub](https://github.com/s-niara)
